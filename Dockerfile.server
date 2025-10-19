@@ -1,0 +1,39 @@
+# Main server Dockerfile
+FROM node:18-alpine
+
+# Install system dependencies
+RUN apk add --no-cache \
+    curl \
+    bash
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --only=production
+
+# Copy server files
+COPY server/ ./server/
+COPY common/ ./common/
+
+# Create directories
+RUN mkdir -p /app/server/keys /app/server/wg
+
+# Set permissions
+RUN chown -R node:node /app
+
+# Switch to non-root user
+USER node
+
+# Expose port
+EXPOSE 4443
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD curl -k -f https://localhost:4443/health || exit 1
+
+# Start server
+CMD ["node", "server/server.js"]

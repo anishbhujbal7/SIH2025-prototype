@@ -1,0 +1,23 @@
+{
+  "binding": {
+    "domain": "hqchat.local",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "ephemeral_pub": "0IUMf9HL/+Lb3GH8VZMu89C8CuP1e8kv1Nra7KNCpmc=",
+    "server_random": "QaEnHqu/aNlSm7f1s4e/Pl5XVDwltD7ALVGyyFh6odY=",
+    "sig_server": "A15DqzAb86VxM8nb4DhdgcCjq4/7tEB3YmUAQ/1xun8X8sGIXW3jKOepnwrjlKd9+r/cCbyNEVQTnVYasM/AAQ==",
+    "valid_until": 1759577212,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  "logIndex": 6,
+  "groups": {},
+  "clients": {}
+}

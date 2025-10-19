@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # Vault service - Trust anchor and binding registry
+  vault:
+    build:
+      context: .
+      dockerfile: Dockerfile.vault
+    container_name: vault-trust-vault
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./vault/storage:/app/vault/storage
+      - ./vault/keys:/app/vault/keys
+    environment:
+      - VAULT_PORT=4000
+      - NODE_ENV=production
+    networks:
+      - vault-trust-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Main server - WSS communication server
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: vault-trust-server
+    ports:
+      - "4443:4443"
+    volumes:
+      - ./server/keys:/app/server/keys
+      - ./server/state.json:/app/server/state.json
+    environment:
+      - SERVER_PORT=4443
+      - VAULT_URL=http://vault:4000
+      - DOMAIN=hqchat.local
+      - NODE_ENV=production
+    networks:
+      - vault-trust-network
+    depends_on:
+      vault:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-k", "-f", "https://localhost:4443/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx proxy - Public-facing proxy with TLS termination
+  proxy:
+    image: nginx:alpine
+    container_name: vault-trust-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    networks:
+      - vault-trust-network
+    depends_on:
+      - server
+    restart: unless-stopped
+
+  # Redis - For production scaling (optional)
+  redis:
+    image: redis:alpine
+    container_name: vault-trust-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - vault-trust-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # PostgreSQL - For production persistence (optional)
+  postgres:
+    image: postgres:alpine
+    container_name: vault-trust-postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      - POSTGRES_DB=vault_trust
+      - POSTGRES_USER=vault_trust
+      - POSTGRES_PASSWORD=vault_trust_secure_password
+    networks:
+      - vault-trust-network
+    restart: unless-stopped
+
+networks:
+  vault-trust-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  redis-data:
+    driver: local
+  postgres-data:
+    driver: local

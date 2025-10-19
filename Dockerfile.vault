@@ -1,0 +1,39 @@
+# Vault service Dockerfile
+FROM node:18-alpine
+
+# Install system dependencies
+RUN apk add --no-cache \
+    curl \
+    bash
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --only=production
+
+# Copy vault service files
+COPY vault/ ./vault/
+COPY common/ ./common/
+
+# Create storage directories
+RUN mkdir -p /app/vault/storage /app/vault/keys
+
+# Set permissions
+RUN chown -R node:node /app
+
+# Switch to non-root user
+USER node
+
+# Expose port
+EXPOSE 4000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD curl -f http://localhost:4000/health || exit 1
+
+# Start vault service
+CMD ["node", "vault/server.js"]

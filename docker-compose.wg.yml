@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # WireGuard VPN server
+  wireguard:
+    image: linuxserver/wireguard:latest
+    container_name: vault-trust-wireguard
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - SERVERURL=localhost
+      - SERVERPORT=51820
+      - PEERS=client1,client2,client3
+      - PEERDNS=8.8.8.8,1.1.1.1
+      - INTERNAL_SUBNET=10.8.0.0
+      - ALLOWEDIPS=0.0.0.0/0
+    volumes:
+      - ./server/wg/configs:/config
+      - /lib/modules:/lib/modules:ro
+    ports:
+      - "51820:51820/udp"
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.ip_forward=1
+    networks:
+      - vault-trust-network
+    restart: unless-stopped
+    privileged: true
+
+  # WireGuard client (for testing)
+  wireguard-client:
+    image: linuxserver/wireguard:latest
+    container_name: vault-trust-wireguard-client
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - PEERNAME=client1
+      - PEERDNS=8.8.8.8,1.1.1.1
+    volumes:
+      - ./server/wg/configs:/config
+      - /lib/modules:/lib/modules:ro
+    networks:
+      - vault-trust-network
+    depends_on:
+      - wireguard
+    restart: unless-stopped
+    privileged: true
+
+  # VPN monitoring and management
+  wg-easy:
+    image: weejewel/wg-easy
+    container_name: vault-trust-wg-easy
+    environment:
+      - WG_HOST=localhost
+      - PASSWORD=secure_wg_password
+    volumes:
+      - ./server/wg/configs:/etc/wireguard
+    ports:
+      - "51821:51821"
+    networks:
+      - vault-trust-network
+    depends_on:
+      - wireguard
+    restart: unless-stopped
+
+networks:
+  vault-trust-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

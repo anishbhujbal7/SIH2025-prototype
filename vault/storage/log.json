@@ -1,0 +1,128 @@
+[
+  {
+    "index": 0,
+    "timestamp": 1759401259,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759404859,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  {
+    "index": 1,
+    "timestamp": 1759401358,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759404958,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  {
+    "index": 2,
+    "timestamp": 1759401624,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759405224,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  {
+    "index": 3,
+    "timestamp": 1759567500,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759571100,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  {
+    "index": 4,
+    "timestamp": 1759571336,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759574936,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  {
+    "index": 5,
+    "timestamp": 1759572122,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759575722,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  },
+  {
+    "index": 6,
+    "timestamp": 1759573612,
+    "type": "server_registration",
+    "domain": "hqchat.local",
+    "spki_pin": "sha256/zApXFxjKTx68dt6f/oM/x3RnZ+dvk0JdKf7w0XQX8Qo=",
+    "signing_pub": "R9MJTsGIQvUKJOkxF/5UnzF8NwMi7Ba2hCgsNlfypkk=",
+    "valid_until": 1759577212,
+    "policy": {
+      "allowed_ciphers": [
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "min_tls_version": "1.3",
+      "allow_dns_resolution": true,
+      "allowed_ips": []
+    }
+  }
+]
